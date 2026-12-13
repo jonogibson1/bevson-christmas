@@ -401,7 +401,7 @@ function render(st) {
 
   const fl = $('#foodList'); fl.replaceChildren();
   /* One dish per line: Dish | Who | guest. The third part is optional; "guest" drops the Host pill. */
-  const preset = (s.host_dishes || 'Glazed ham | Jonathan/Charlotte\nSteak tartare | Jonathan\nFamily friendly dessert | Charlotte\nLactose free Camembert and cranberry bites | Charlotte\nVegan Yumm brownie bites | Charlotte\nVegan Yumm trifle | Erica | guest\nLow level stress and a stash of valium upstairs | Jonathan').split('\n').map(x => x.split('|').map(y => y.trim())).filter(x => x[0]);
+  const preset = (s.host_dishes || 'Glazed ham | Jonathan/Charlotte\nSteak tartare | Jonathan\nFamily friendly dessert | Charlotte\nLactose free Camembert and cranberry bites | Charlotte\nVegan Yumm brownie bites | Charlotte\nVegan Yumm trifle | Erica | guest\nPeruvian salad | Karen | guest\nLow level stress and a stash of valium upstairs | Jonathan').split('\n').map(x => x.split('|').map(y => y.trim())).filter(x => x[0]);
   preset.forEach(x =>
     fl.append(el('li', null, el('span', null, x[0] + ' ', /^guest$/i.test(x[2] || '') ? '' : el('span', { className:'pill', textContent:'Host' })), el('small', { textContent:x[1] || '' }))));
   yes.concat(maybe).filter(g => dishParse(g.bringing).text || g.bring_type).forEach(g =>
